@@ -1,0 +1,858 @@
+2026-11-30 18:42:30,675 | INFO | bot_started
+2026-11-30 18:42:30,675 | INFO | Start polling
+2026-11-30 18:42:34,527 | INFO | Run polling for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-11-30 18:43:24,753 | INFO | start user_id=6992907704
+2026-11-30 18:43:25,537 | INFO | Update id=22088854 is handled. Duration 784 ms by bot id=9222472567
+2026-11-30 18:43:55,919 | INFO | Update id=22088855 is handled. Duration 250 ms by bot id=9222472567
+2026-11-30 18:44:23,434 | INFO | Update id=22088856 is handled. Duration 470 ms by bot id=9222472567
+2026-11-30 18:44:34,610 | INFO | Update id=22088857 is handled. Duration 352 ms by bot id=9222472567
+2026-11-30 18:44:36,164 | INFO | Update id=22088858 is not handled. Duration 15 ms by bot id=9222472567
+2026-11-30 18:44:36,165 | ERROR | Cause exception while process update id=22088858 by bot id=9222472567
+TypeError: Object of type State is not JSON serializable
+Traceback (most recent call last):
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 111, in cb_upload
+    await state.set_state(UploadFSM.choose_type)
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\context.py", line 13, in set_state
+    await self.storage.set_state(key=self.key, state=state)
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\fsm_storage.py", line 27, in set_state
+    self._write(key, payload)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\fsm_storage.py", line 19, in _write
+    p.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\json\__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "D:\Apps\Python\Lib\json\encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "D:\Apps\Python\Lib\json\encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "D:\Apps\Python\Lib\json\encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type State is not JSON serializable
+when serializing dict item 'state'
+2026-11-30 18:44:50,929 | INFO | Update id=22088859 is handled. Duration 307 ms by bot id=9222472567
+2026-11-30 18:44:56,519 | INFO | Update id=22088860 is handled. Duration 370 ms by bot id=9222472567
+2026-11-30 18:45:01,779 | INFO | Polling stopped
+2026-11-30 18:45:01,786 | ERROR | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-11-30 18:45:01,786 | WARNING | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 9222472567)
+2026-11-30 18:45:02,059 | INFO | Polling stopped for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:27:29,643 | INFO | bot_started
+2026-12-01 20:27:29,644 | INFO | Start polling
+2026-12-01 20:27:30,308 | INFO | Run polling for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:27:36,678 | INFO | start user_id=6992907704
+2026-12-01 20:27:37,294 | INFO | Update id=22088861 is handled. Duration 615 ms by bot id=9222472567
+2026-12-01 20:28:03,326 | INFO | Update id=22088862 is handled. Duration 197 ms by bot id=9222472567
+2026-12-01 20:28:08,483 | INFO | Update id=22088863 is not handled. Duration 1 ms by bot id=9222472567
+2026-12-01 20:28:08,483 | ERROR | Cause exception while process update id=22088863 by bot id=9222472567
+TypeError: Object of type State is not JSON serializable
+Traceback (most recent call last):
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 111, in cb_upload
+    await state.set_state(UploadFSM.choose_type)
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\context.py", line 13, in set_state
+    await self.storage.set_state(key=self.key, state=state)
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\fsm_storage.py", line 27, in set_state
+    self._write(key, payload)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\fsm_storage.py", line 19, in _write
+    p.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\json\__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "D:\Apps\Python\Lib\json\encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "D:\Apps\Python\Lib\json\encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "D:\Apps\Python\Lib\json\encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type State is not JSON serializable
+when serializing dict item 'state'
+2026-12-01 20:28:46,954 | INFO | Update id=22088864 is not handled. Duration 129 ms by bot id=9222472567
+2026-12-01 20:28:46,955 | ERROR | Cause exception while process update id=22088864 by bot id=9222472567
+TelegramBadRequest: Telegram server says - Bad Request: message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+Traceback (most recent call last):
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 98, in cb_top
+    await _edit_cb(cb, screen_top(analytics.leaderboard()), main_menu_kb())
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 43, in _edit_cb
+    await cb.message.edit_text(text, reply_markup=kb)
+  File "D:\Apps\Python\Lib\site-packages\aiogram\methods\base.py", line 65, in emit
+    return await bot(self)
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\bot.py", line 545, in __call__
+    return await self.session(self, method, timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\session\base.py", line 268, in __call__
+    return cast(TelegramType, await middleware(bot, method))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\session\aiohttp.py", line 244, in make_request
+    response = self.check_response(
+        bot=bot,
+    ...<2 lines>...
+        content=raw_result,
+    )
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\session\base.py", line 130, in check_response
+    raise TelegramBadRequest(method=method, message=description)
+aiogram.exceptions.TelegramBadRequest: Telegram server says - Bad Request: message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+2026-12-01 20:29:38,564 | INFO | Update id=22088865 is not handled. Duration 186 ms by bot id=9222472567
+2026-12-01 20:29:38,565 | ERROR | Cause exception while process update id=22088865 by bot id=9222472567
+TelegramBadRequest: Telegram server says - Bad Request: message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+Traceback (most recent call last):
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 98, in cb_top
+    await _edit_cb(cb, screen_top(analytics.leaderboard()), main_menu_kb())
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 43, in _edit_cb
+    await cb.message.edit_text(text, reply_markup=kb)
+  File "D:\Apps\Python\Lib\site-packages\aiogram\methods\base.py", line 65, in emit
+    return await bot(self)
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\bot.py", line 545, in __call__
+    return await self.session(self, method, timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\session\base.py", line 268, in __call__
+    return cast(TelegramType, await middleware(bot, method))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\session\aiohttp.py", line 244, in make_request
+    response = self.check_response(
+        bot=bot,
+    ...<2 lines>...
+        content=raw_result,
+    )
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\session\base.py", line 130, in check_response
+    raise TelegramBadRequest(method=method, message=description)
+aiogram.exceptions.TelegramBadRequest: Telegram server says - Bad Request: message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+2026-12-01 20:30:00,413 | INFO | Update id=22088866 is handled. Duration 178 ms by bot id=9222472567
+2026-12-01 20:30:08,533 | INFO | Update id=22088867 is not handled. Duration 0 ms by bot id=9222472567
+2026-12-01 20:30:08,533 | ERROR | Cause exception while process update id=22088867 by bot id=9222472567
+TypeError: Object of type State is not JSON serializable
+Traceback (most recent call last):
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 89, in cmd_upload
+    await state.set_state(UploadFSM.choose_type)
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\context.py", line 13, in set_state
+    await self.storage.set_state(key=self.key, state=state)
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\fsm_storage.py", line 27, in set_state
+    self._write(key, payload)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\fsm_storage.py", line 19, in _write
+    p.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\json\__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "D:\Apps\Python\Lib\json\encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "D:\Apps\Python\Lib\json\encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "D:\Apps\Python\Lib\json\encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type State is not JSON serializable
+when serializing dict item 'state'
+2026-12-01 20:30:20,472 | INFO | Update id=22088868 is handled. Duration 1133 ms by bot id=9222472567
+2026-12-01 20:31:32,215 | INFO | start user_id=6992907704
+2026-12-01 20:31:32,857 | INFO | Update id=22088869 is handled. Duration 641 ms by bot id=9222472567
+2026-12-01 20:31:49,844 | INFO | start user_id=6992907704
+2026-12-01 20:31:51,184 | INFO | Update id=22088870 is handled. Duration 1340 ms by bot id=9222472567
+2026-12-01 20:32:02,271 | INFO | Polling stopped
+2026-12-01 20:32:02,275 | ERROR | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-01 20:32:02,275 | WARNING | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 9222472567)
+2026-12-01 20:32:02,541 | INFO | Polling stopped for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:32:13,648 | INFO | bot_started
+2026-12-01 20:32:13,649 | INFO | Start polling
+2026-12-01 20:32:15,231 | INFO | Run polling for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:32:19,563 | INFO | start user_id=6992907704
+2026-12-01 20:32:20,061 | INFO | Update id=22088871 is handled. Duration 498 ms by bot id=9222472567
+2026-12-01 20:32:46,666 | INFO | Update id=22088872 is not handled. Duration 0 ms by bot id=9222472567
+2026-12-01 20:32:46,666 | ERROR | Cause exception while process update id=22088872 by bot id=9222472567
+TypeError: Object of type State is not JSON serializable
+Traceback (most recent call last):
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 89, in cmd_upload
+    await state.set_state(UploadFSM.choose_type)
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\context.py", line 13, in set_state
+    await self.storage.set_state(key=self.key, state=state)
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\fsm_storage.py", line 27, in set_state
+    self._write(key, payload)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\fsm_storage.py", line 19, in _write
+    p.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\json\__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "D:\Apps\Python\Lib\json\encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "D:\Apps\Python\Lib\json\encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "D:\Apps\Python\Lib\json\encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type State is not JSON serializable
+when serializing dict item 'state'
+2026-12-01 20:33:32,232 | INFO | Polling stopped
+2026-12-01 20:33:32,233 | ERROR | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-01 20:33:32,233 | WARNING | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 9222472567)
+2026-12-01 20:33:32,488 | INFO | Polling stopped for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:35:29,261 | INFO | bot_started
+2026-12-01 20:35:29,261 | INFO | Start polling
+2026-12-01 20:35:30,401 | INFO | Run polling for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:35:30,458 | INFO | start user_id=6992907704
+2026-12-01 20:35:30,995 | INFO | Update id=22088873 is handled. Duration 537 ms by bot id=9222472567
+2026-12-01 20:35:33,223 | INFO | Update id=22088874 is not handled. Duration 1 ms by bot id=9222472567
+2026-12-01 20:35:33,223 | ERROR | Cause exception while process update id=22088874 by bot id=9222472567
+TypeError: Object of type State is not JSON serializable
+Traceback (most recent call last):
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 111, in cb_upload
+    await state.set_state(UploadFSM.choose_type)
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\context.py", line 13, in set_state
+    await self.storage.set_state(key=self.key, state=state)
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\fsm_storage.py", line 27, in set_state
+    self._write(key, payload)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\fsm_storage.py", line 19, in _write
+    p.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\json\__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "D:\Apps\Python\Lib\json\encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "D:\Apps\Python\Lib\json\encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "D:\Apps\Python\Lib\json\encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type State is not JSON serializable
+when serializing dict item 'state'
+2026-12-01 20:37:08,129 | INFO | Polling stopped
+2026-12-01 20:37:08,130 | ERROR | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-01 20:37:08,130 | WARNING | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 9222472567)
+2026-12-01 20:37:08,382 | INFO | Polling stopped for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:39:13,673 | INFO | bot_started
+2026-12-01 20:39:13,673 | INFO | Start polling
+2026-12-01 20:39:15,075 | INFO | Run polling for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:39:15,168 | INFO | start user_id=6992907704
+2026-12-01 20:39:15,780 | INFO | Update id=22088875 is handled. Duration 611 ms by bot id=9222472567
+2026-12-01 20:39:24,630 | INFO | Update id=22088876 is handled. Duration 110 ms by bot id=9222472567
+2026-12-01 20:40:00,710 | INFO | Update id=22088877 is handled. Duration 349 ms by bot id=9222472567
+2026-12-01 20:40:47,752 | INFO | upload defense.log user_id=6992907704 runs=2
+2026-12-01 20:40:47,762 | INFO | NEW_RECORD score=1 by user_id=6992907704
+2026-12-01 20:40:47,932 | INFO | Update id=22088878 is handled. Duration 520 ms by bot id=9222472567
+2026-12-01 20:41:12,534 | INFO | Update id=22088879 is handled. Duration 652 ms by bot id=9222472567
+2026-12-01 20:42:14,441 | INFO | Update id=22088880 is not handled. Duration 101 ms by bot id=9222472567
+2026-12-01 20:42:14,441 | ERROR | Cause exception while process update id=22088880 by bot id=9222472567
+TelegramBadRequest: Telegram server says - Bad Request: message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+Traceback (most recent call last):
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 387, in _process_update
+    response = await self.feed_update(bot, update, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 170, in feed_update
+    response = await self.update.wrap_outer_middleware(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\error.py", line 27, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\middlewares\user_context.py", line 60, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\fsm\middleware.py", line 55, in __call__
+    return await handler(event, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 200, in _trigger_update
+    return await self.update.trigger(update, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\dispatcher.py", line 350, in _listen_update
+    return await self.propagate_event(update_type=update_type, event=event, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 207, in _propagate_event
+    response = await router.propagate_event(update_type=update_type, event=event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 179, in propagate_event
+    return await observer.wrap_outer_middleware(_wrapped, event=event, data=kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 171, in _wrapped
+    return await self._propagate_event(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\router.py", line 199, in _propagate_event
+    response = await observer.trigger(event, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\telegram.py", line 126, in trigger
+    return await wrapped_inner(event, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\dispatcher\event\handler.py", line 76, in call
+    return await wrapped()
+           ^^^^^^^^^^^^^^^
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 98, in cb_top
+    await _edit_cb(cb, screen_top(analytics.leaderboard()), main_menu_kb())
+  File "D:\Study\PSU\—яѕ\Ћабораторные\3\hq_bot\handlers.py", line 43, in _edit_cb
+    await cb.message.edit_text(text, reply_markup=kb)
+  File "D:\Apps\Python\Lib\site-packages\aiogram\methods\base.py", line 65, in emit
+    return await bot(self)
+           ^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\bot.py", line 545, in __call__
+    return await self.session(self, method, timeout=request_timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\session\base.py", line 268, in __call__
+    return cast(TelegramType, await middleware(bot, method))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\session\aiohttp.py", line 244, in make_request
+    response = self.check_response(
+        bot=bot,
+    ...<2 lines>...
+        content=raw_result,
+    )
+  File "D:\Apps\Python\Lib\site-packages\aiogram\client\session\base.py", line 130, in check_response
+    raise TelegramBadRequest(method=method, message=description)
+aiogram.exceptions.TelegramBadRequest: Telegram server says - Bad Request: message is not modified: specified new message content and reply markup are exactly the same as a current content and reply markup of the message
+2026-12-01 20:42:48,962 | INFO | Update id=22088881 is handled. Duration 176 ms by bot id=9222472567
+2026-12-01 20:43:02,329 | INFO | Update id=22088882 is handled. Duration 151 ms by bot id=9222472567
+2026-12-01 20:43:08,033 | INFO | Update id=22088883 is handled. Duration 168 ms by bot id=9222472567
+2026-12-01 20:45:27,702 | INFO | Update id=22088884 is handled. Duration 286 ms by bot id=9222472567
+2026-12-01 20:45:54,620 | INFO | Update id=22088885 is handled. Duration 285 ms by bot id=9222472567
+2026-12-01 20:46:10,054 | INFO | Update id=22088886 is handled. Duration 354 ms by bot id=9222472567
+2026-12-01 20:46:38,486 | INFO | Update id=22088887 is handled. Duration 165 ms by bot id=9222472567
+2026-12-01 20:46:45,993 | INFO | Update id=22088888 is handled. Duration 232 ms by bot id=9222472567
+2026-12-01 20:48:18,879 | INFO | Update id=22088889 is handled. Duration 179 ms by bot id=9222472567
+2026-12-01 20:48:42,303 | INFO | Update id=22088890 is handled. Duration 190 ms by bot id=9222472567
+2026-12-01 20:48:44,172 | INFO | Update id=22088891 is handled. Duration 310 ms by bot id=9222472567
+2026-12-01 20:48:45,892 | INFO | Update id=22088892 is handled. Duration 165 ms by bot id=9222472567
+2026-12-01 20:48:53,707 | INFO | upload shapes.json user_id=6992907704 shapes=7
+2026-12-01 20:48:53,811 | INFO | Update id=22088893 is handled. Duration 310 ms by bot id=9222472567
+2026-12-01 20:48:58,699 | INFO | Update id=22088894 is handled. Duration 205 ms by bot id=9222472567
+2026-12-01 20:49:01,701 | INFO | Update id=22088895 is handled. Duration 145 ms by bot id=9222472567
+2026-12-01 20:49:06,587 | INFO | Update id=22088896 is handled. Duration 165 ms by bot id=9222472567
+2026-12-01 20:49:07,809 | INFO | Update id=22088897 is handled. Duration 216 ms by bot id=9222472567
+2026-12-01 20:49:09,837 | INFO | Update id=22088898 is handled. Duration 250 ms by bot id=9222472567
+2026-12-01 20:49:20,635 | INFO | Update id=22088899 is handled. Duration 156 ms by bot id=9222472567
+2026-12-01 20:49:26,227 | INFO | Update id=22088900 is handled. Duration 157 ms by bot id=9222472567
+2026-12-01 20:52:24,953 | INFO | upload csv user_id=6992907704 runs=3
+2026-12-01 20:52:24,962 | INFO | NEW_RECORD score=50 by user_id=6992907704
+2026-12-01 20:52:25,062 | INFO | Update id=22088901 is handled. Duration 307 ms by bot id=9222472567
+2026-12-01 20:52:41,136 | INFO | Polling stopped
+2026-12-01 20:52:41,141 | ERROR | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-01 20:52:41,141 | WARNING | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 9222472567)
+2026-12-01 20:52:41,394 | INFO | Polling stopped for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:52:48,327 | INFO | bot_started
+2026-12-01 20:52:48,327 | INFO | Start polling
+2026-12-01 20:52:48,897 | INFO | Run polling for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:52:49,009 | INFO | start user_id=6992907704
+2026-12-01 20:52:49,311 | INFO | Update id=22088902 is handled. Duration 305 ms by bot id=9222472567
+2026-12-01 20:52:57,610 | INFO | start user_id=6992907704
+2026-12-01 20:52:57,835 | INFO | Update id=22088903 is handled. Duration 226 ms by bot id=9222472567
+2026-12-01 20:53:07,703 | INFO | Update id=22088904 is handled. Duration 522 ms by bot id=9222472567
+2026-12-01 20:53:14,307 | INFO | Update id=22088905 is handled. Duration 614 ms by bot id=9222472567
+2026-12-01 20:53:16,506 | INFO | Update id=22088906 is handled. Duration 161 ms by bot id=9222472567
+2026-12-01 20:53:19,529 | INFO | Update id=22088907 is handled. Duration 214 ms by bot id=9222472567
+2026-12-01 20:53:21,863 | INFO | Update id=22088908 is handled. Duration 327 ms by bot id=9222472567
+2026-12-01 20:53:22,798 | INFO | Update id=22088909 is handled. Duration 302 ms by bot id=9222472567
+2026-12-01 20:53:24,035 | INFO | Update id=22088910 is handled. Duration 273 ms by bot id=9222472567
+2026-12-01 20:53:40,030 | INFO | Polling stopped
+2026-12-01 20:53:40,031 | ERROR | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-01 20:53:40,031 | WARNING | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 9222472567)
+2026-12-01 20:53:40,283 | INFO | Polling stopped for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:53:44,519 | INFO | bot_started
+2026-12-01 20:53:44,519 | INFO | Start polling
+2026-12-01 20:53:44,960 | INFO | Run polling for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:53:46,232 | INFO | start user_id=6992907704
+2026-12-01 20:53:46,544 | INFO | Update id=22088911 is handled. Duration 312 ms by bot id=9222472567
+2026-12-01 20:54:20,967 | INFO | Polling stopped
+2026-12-01 20:54:20,968 | ERROR | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-01 20:54:20,968 | WARNING | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 9222472567)
+2026-12-01 20:54:21,219 | INFO | Polling stopped for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:54:32,283 | INFO | bot_started
+2026-12-01 20:54:32,284 | INFO | Start polling
+2026-12-01 20:54:32,572 | INFO | Run polling for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:54:32,676 | INFO | start user_id=6992907704
+2026-12-01 20:54:33,089 | INFO | Update id=22088912 is handled. Duration 413 ms by bot id=9222472567
+2026-12-01 20:54:35,103 | INFO | Update id=22088913 is handled. Duration 202 ms by bot id=9222472567
+2026-12-01 20:54:36,370 | INFO | Update id=22088914 is handled. Duration 152 ms by bot id=9222472567
+2026-12-01 20:54:42,776 | INFO | upload csv user_id=6992907704 runs=3
+2026-12-01 20:54:42,789 | INFO | NEW_RECORD score=50 by user_id=6992907704
+2026-12-01 20:54:42,976 | INFO | Update id=22088915 is handled. Duration 401 ms by bot id=9222472567
+2026-12-01 20:54:44,902 | INFO | Update id=22088916 is handled. Duration 179 ms by bot id=9222472567
+2026-12-01 20:54:47,200 | INFO | Update id=22088917 is handled. Duration 160 ms by bot id=9222472567
+2026-12-01 20:54:49,537 | INFO | Update id=22088918 is handled. Duration 261 ms by bot id=9222472567
+2026-12-01 20:54:53,558 | INFO | Update id=22088919 is handled. Duration 187 ms by bot id=9222472567
+2026-12-01 20:54:55,892 | INFO | Update id=22088920 is handled. Duration 181 ms by bot id=9222472567
+2026-12-01 20:54:57,125 | INFO | Update id=22088921 is handled. Duration 288 ms by bot id=9222472567
+2026-12-01 20:54:59,937 | INFO | Polling stopped
+2026-12-01 20:54:59,938 | ERROR | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-01 20:54:59,938 | WARNING | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 9222472567)
+2026-12-01 20:55:00,191 | INFO | Polling stopped for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:55:22,438 | INFO | bot_started
+2026-12-01 20:55:22,439 | INFO | Start polling
+2026-12-01 20:55:22,734 | INFO | Run polling for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-01 20:55:22,859 | INFO | start user_id=6992907704
+2026-12-01 20:55:23,426 | INFO | Update id=22088922 is handled. Duration 567 ms by bot id=9222472567
+2026-12-01 20:55:25,996 | INFO | Update id=22088923 is handled. Duration 409 ms by bot id=9222472567
+2026-12-01 20:55:32,473 | INFO | Update id=22088924 is handled. Duration 308 ms by bot id=9222472567
+2026-12-01 20:55:35,041 | INFO | Update id=22088925 is handled. Duration 249 ms by bot id=9222472567
+2026-12-01 20:55:36,169 | INFO | Update id=22088926 is handled. Duration 352 ms by bot id=9222472567
+2026-12-01 20:55:37,196 | INFO | Update id=22088927 is handled. Duration 206 ms by bot id=9222472567
+2026-12-01 20:55:38,240 | INFO | Update id=22088928 is handled. Duration 204 ms by bot id=9222472567
+2026-12-01 20:55:39,765 | INFO | Update id=22088929 is handled. Duration 404 ms by bot id=9222472567
+2026-12-01 20:55:40,505 | INFO | Update id=22088930 is handled. Duration 327 ms by bot id=9222472567
+2026-12-01 20:55:43,725 | INFO | Update id=22088931 is handled. Duration 426 ms by bot id=9222472567
+2026-12-01 20:55:47,391 | INFO | Polling stopped
+2026-12-01 20:55:47,392 | ERROR | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-01 20:55:47,392 | WARNING | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 9222472567)
+2026-12-01 20:55:47,649 | INFO | Polling stopped for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-02 20:38:29,841 | INFO | bot_started
+2026-12-02 20:38:29,842 | INFO | Start polling
+2026-12-02 20:38:30,288 | INFO | Run polling for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
+2026-12-02 20:38:42,062 | INFO | start user_id=6992907704
+2026-12-02 20:38:42,550 | INFO | Update id=22088932 is handled. Duration 500 ms by bot id=9222472567
+2026-12-02 20:40:06,480 | INFO | Update id=22088933 is handled. Duration 335 ms by bot id=9222472567
+2026-12-02 20:43:13,528 | INFO | Update id=22088934 is handled. Duration 497 ms by bot id=9222472567
+2026-12-02 20:45:18,826 | INFO | Update id=22088935 is handled. Duration 140 ms by bot id=9222472567
+2026-12-02 20:46:16,301 | INFO | Update id=22088936 is handled. Duration 221 ms by bot id=9222472567
+2026-12-02 20:47:32,218 | INFO | Update id=22088937 is handled. Duration 403 ms by bot id=9222472567
+2026-12-02 20:48:37,977 | INFO | upload defense.log user_id=6992907704 runs=2
+2026-12-02 20:48:38,176 | INFO | Update id=22088938 is handled. Duration 459 ms by bot id=9222472567
+2026-12-02 20:49:55,805 | INFO | Update id=22088939 is handled. Duration 346 ms by bot id=9222472567
+2026-12-02 20:50:48,560 | INFO | Update id=22088940 is handled. Duration 229 ms by bot id=9222472567
+2026-12-02 20:50:53,025 | INFO | Polling stopped
+2026-12-02 20:50:53,029 | ERROR | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-12-02 20:50:53,029 | WARNING | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 9222472567)
+2026-12-02 20:50:53,287 | INFO | Polling stopped for bot @Block_defense_bot id=9222472567 - 'Ўтаб обороны'
